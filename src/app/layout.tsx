@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { PwaServiceWorker } from "@/components/PwaServiceWorker";
+import { Header } from "@/components/Header";
+import { BottomNav } from "@/components/BottomNav";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -45,9 +47,13 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col font-sans">
         <PwaServiceWorker />
-        {children}
+        <Header />
+        <main className="flex-1 overflow-y-auto pb-16 pt-4 px-4 bg-muted/20">
+          {children}
+        </main>
+        <BottomNav />
       </body>
     </html>
   );
